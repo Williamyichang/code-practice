@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N1 缺陷圖診斷交接</title><style>body{font:17px/1.7 system-ui;max-width:48rem;margin:6vh auto;padding:1rem;color:#19304a}th,td{padding:.7rem;text-align:left;border-bottom:1px solid #ddd}strong{color:#006858}b{color:#984700}code{overflow-wrap:anywhere}</style>
+<h1>面板 FA｜N1 缺陷圖診斷</h1><p>2026-12-13 · main · 確認何時遺失缺陷現象原圖，保留首輪與補查差異。</p>
+<h2>交付及驗證</h2><table><tr><th>項目</th><th>狀態</th></tr>
+<tr><td>N1_Debug/</td><td><strong>PASS</strong> 已核對兩份獨立指令、README、runs.csv 和 docs/feature-map.md。測試表 40 筆、20 欄。</td></tr>
+<tr><td>原版流程</td><td><strong>PASS</strong> 根目錄兩份 FA 指令內容未變，避免正常輸出夾帶診斷紀錄。</td></tr>
+<tr><td>平台實測</td><td><b>NOT RUN</b> 無公司平台執行紀錄，未確認根因或修復，無後端改動。</td></tr></table>
+<h2>下一步</h2><p>無需建置。依 N1_Debug/README.md 在測試副本貼入兩份指令，執行 A–D 各十次。首輪正確圖與來源逐次人工核對，每組 10/10 為初篩通過。重跑正常案例，確認原版三區輸出。實際紀錄留在內部。</p>
+<h2>版本</h2><p>基準 <code>6a7c3206dc54a8e4109492f90f7030348ed52e1f</code><br>診斷文件 <code>13575a47044caed89af5aac3c5b1b949ec41fa14</code></p><p>平台切回原版。Git 若需回溯，先撤銷交接提交，再執行 <code>git revert 13575a47044caed89af5aac3c5b1b949ec41fa14</code>。</p></html>
