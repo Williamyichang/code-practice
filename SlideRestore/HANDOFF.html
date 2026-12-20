@@ -3,8 +3,11 @@
 <h1>SlideRestore 0.6</h1><p>2026-12-20 · codex/sliderestore-v06 · 校對圖片簡報，保留版面更新數據。所有公開範例使用虛構閱讀資料。</p>
 <h2>功能與修正</h2><p>app.py 控制本機讀寫，ui.js 和 bind.js 處理簡易及進階校對。sources.py 讀取表格、段落與文字。digitize.js 以連續格線辨認軸線起點，避免把左側數字當成格線。bindings.py 只替換內容。charts.py 同步原生圖表和試算表。流程詳見 docs/feature-map.md。</p>
 <table><tr><th>檢查</th><th>結果</th></tr><tr><td>單元與重建</td><td><strong>PASS</strong> 32 項通過。原包重建 same_parts、same_bytes 皆 true。</td></tr>
-<tr><td>本機瀏覽器</td><td><strong>PASS</strong> 調整兩週範例的 3 個文字框、1 張圖表。Excel 加 Word、Markdown、JSON 和介面直接產生的 PPTX 位元組相同。圖片替換後重新載入成功。PDF 文字可預覽。</td></tr>
+<tr><td>本機瀏覽器</td><td><strong>PASS</strong> 調整兩週範例的 3 個文字框、1 張圖表。Excel、Word 搭配 CSV、Markdown 及 JSON 四種方式產生的第二週 PPTX 位元組相同。圖片替換後重新載入成功。PDF 文字可預覽。</td></tr>
 <tr><td>校準範例</td><td><strong>PASS</strong> 開啟折線圖的估讀，核對縱軸 0 到 60，五點最大絕對誤差 0.32 分鐘。單圖測試不代表其他圖表表現。</td></tr>
-<tr><td>平台與可用性</td><td><b>NOT RUN</b> Windows 實機、繁中 OCR、PowerPoint 桌面版與新手三秒測試。大圖、漸層及複雜圖表仍需人工核對。</td></tr></table>
+<tr><td>一般匯入</td><td><b>未完全還原</b> Linux 上以 Tesseract 5.5.0 的 chi_tra+eng 測試。只改 Reading.pptx 的 ZIP 註解，避開範例校對資料，原圖不變。圖表區外的文字（含圖表標題）共 11 個文字框，6 個逐字相符、3 個有差異、2 個漏辨。「175 分鐘」辨識為 17 pt，校對基準為 35 pt。此結果限單頁。</td></tr>
+<tr><td>校對後重用</td><td><strong>PASS</strong> 依校對基準修正文字、大小與圖表，重開 Agent ZIP，匯入 Week2.xlsx 的圖表和文字。兩週各有 11 個文字框、2 個矩形、1 張原生折線圖及 1 張底圖。物件位置、大小與文字格式維持一致。以相同 ZIP 配合第二週 JSON、Markdown 各執行 rebuild.py，兩份結果與介面匯出逐位元組相同。未測外部 AI。</td></tr>
+<tr><td>平台與可用性</td><td><b>NOT RUN</b> Windows 實機、PowerPoint 桌面版與新手三秒測試。大圖、漸層及複雜圖表仍需人工核對。</td></tr></table>
+<h2>下載包驗證</h2><p>自 GitHub 讀回 <code>SlideRestore_v06.zip</code>，與交付包逐位元組相同，包內 40 個檔案逐一符合分支版本。重新執行 <code>python3 -m unittest discover -s tests -v</code> 通過 32 項，JavaScript 語法及啟動自檢通過。SHA-256 為 <code>e9ef1aeea4f73d5b07abe06640f92afb0275295473c083a06a9261cdbd24df1d</code>。</p>
 <h2>重跑與下一步</h2><p>在解壓後的 SlideRestore 目錄執行 <code>python3 app.py --check</code> 和 <code>python3 app.py</code>。Windows 安裝 Python 3.9 以上、Tesseract 及繁中和英文語言包後，執行 Check_Windows.bat 與 Start_Windows.bat。讓新使用者在無提示下選檔，量測是否在三秒內開始。使用真實簡報副本確認文字重疊、字型與圖表資料可編輯。</p>
-<h2>版本</h2><p>基準 <code>b1685cf85c82fe78b6dca6d4d03503d52b9985b7</code>。程式 <code>b0ba5cfbf7b49f00c0af132faa1d4d45d949ec3f</code>。無資料庫異動。如需撤回，以 git revert 依序回復交接與程式兩筆提交。</p></html>
+<h2>版本</h2><p>基準 <code>b1685cf85c82fe78b6dca6d4d03503d52b9985b7</code>。程式 <code>b0ba5cfbf7b49f00c0af132faa1d4d45d949ec3f</code>。本次驗證基準 <code>a6f7b21432551c711f292f9c08e0edcd5d26811e</code>。本次只更新 HANDOFF.html，無程式或資料庫異動。如需撤回本次紀錄，對本次文件提交執行 <code>git revert</code>。</p></html>
