@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="token" content="__TOKEN__"><title>SlideRestore 0.6 · 簡報還原</title><link rel="stylesheet" href="/style.css"><script defer src="/typography.js"></script><script defer src="/ui.js"></script><script defer src="/charts.js"></script><script defer src="/guide.js"></script><link rel="stylesheet" href="/studio.css"><script defer src="/bind.js"></script><script defer src="/digitize.js"></script></head>
+<body class="homepage">
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4c43dc"/><path d="M8 12h20v14H8z" stroke="white" stroke-width="1.7"/><path d="M11 8h14M14 16h8m-4 0v7" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>SlideRestore</div>
+<span id="fileName" hidden></span><div class="fill"></div>
+<nav aria-label="處理進度"><span class="now"><b>1</b>匯入</span><i></i><span><b>2</b>校對</span><i></i><span><b>3</b>匯出</span></nav>
+<div class="fill"></div><small class="local">本機處理</small>
+<button id="help">使用說明</button><button id="open" hidden>另開檔案</button>
+<input type="file" hidden id="file" accept=".pptx,.zip"><button class="accent" id="next" hidden>匯出 ↓</button></header>
+<div id="welcome"><div class="home">
+<div class="lead"><div class="eyebrow"><span></span> 圖片式簡報轉換工具</div>
+<h1>保留原版面，<br>讓簡報<span>可以編輯。</span></h1>
+<p>匯入圖片式 PPTX，修改文字和圖表。<br>下次換上新資料，就能沿用同一份版面。</p>
+<div id="drop">
+<button class="accent" id="choose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>選擇 PPTX</button>
+<span>或拖曳檔案到這裡</span>
+</div>
+<div id="altActions"><button id="demo">先試範例 →</button><button id="resume">開啟模板 ZIP</button></div>
+</div>
+<div class="art" aria-label="閱讀統計範例，可編輯的標題和趨勢圖">
+<div class="mini"><div class="miniBar"><i></i><i></i><i></i> <span>閱讀週報.pptx</span></div>
+<div class="sheet">
+<small>READING JOURNAL　 /　01</small>
+<div class="miniTitle"><i></i>本週閱讀時間統計<i></i></div>
+<div class="metric"><b>175</b> 分鐘<small>平均每天閱讀 35 分鐘</small></div>
+<svg viewBox="0 0 238 134" fill="none" aria-hidden="true"><path stroke="#dde4ef" d="M9 15H230M9 45H230M9 75H230M9 105H230"/><path fill="#ddf7f3" d="M16 75L67 52.5L119 60L171 30L223 45V105H16Z"/><path stroke="#009a89" stroke-width="4" stroke-linejoin="round" d="M16 75L67 52.5L119 60L171 30L223 45"/><g stroke="#009a89" stroke-width="3.2" fill="white"><circle cx="16" cy="75" r="5"/><circle cx="67" cy="52.5" r="5"/><circle cx="119" cy="60" r="5"/><circle cx="171" cy="30" r="5"/><circle cx="223" cy="45" r="5"/></g><g text-anchor="middle" fill="#65728b" font-size="12"><text x="16" y="124">週一</text><text x="67" y="124">週二</text><text x="119" y="124">週三</text><text x="171" y="124">週四</text><text x="223" y="124">週五</text></g></svg>
+</div></div>
+<div class="cursorTag">編輯文字</div><div class="cursorTag second">替換數據</div>
+</div></div>
+<div class="homeFoot"><span>PPTX 上限 150 MB　·　檔案留在你的電腦</span><span id="ready" role="status"></span></div></div>
+<main hidden class="simple">
+<aside id="rail"><h3>投影片 <span id="count"></span></h3><div id="pages"></div></aside>
+<section>
+<div class="topedit"><div id="modeswitch"><button id="basic" class="selected">簡易模式</button><button id="advanced">進階校對</button></div><div class="fill"></div><button id="compare">左右對照</button><button id="bind" class="accent">換入新資料</button></div>
+<div class="tools"><div id="modes"><button data-mode="move" title="選取或拖曳物件">選取</button><button data-mode="text" title="框選一行文字，打字取代原文">框選文字</button><button id="chartTool" data-mode="chart" title="框住整張圖表，貼上數據或交給 Agent">框選圖表</button><button data-mode="rect">□ 矩形</button><button data-mode="ellipse">○ 橢圓</button><button data-mode="picture">拆出圖片</button></div>
+<div class="fill"></div><button id="undo">↶ 復原</button><select id="zoom" aria-label="縮放"><option value="1">符合寬度</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select></div>
+<div id="work"><div id="originalPane" hidden><canvas id="originalCanvas"></canvas></div><div id="stage"><canvas id="screen"></canvas></div><div id="empty" hidden></div></div>
+<div class="lower"><div id="views"><button data-view="orig">原圖</button><button data-view="edit">編輯預覽</button><button data-view="base">檢查底圖</button></div><small id="size"></small></div>
+<div class="note" id="tip" role="status"></div>
+</section>
+<aside id="inspector">
+<div class="block" id="quick"><h3>沿用這個版面</h3>
+<p>直接點選投影片上的文字，或匯入新資料替換內容。</p>
+<button id="quickData">選檔或貼上資料</button><button id="tryData" hidden>試換下一週的資料</button></div>
+<div id="coach" class="block">
+<h3 id="countText">校對這張圖片</h3>
+<p id="coachText"></p>
+<button id="jump" hidden>檢查下一個物件</button>
+<button id="chartHint">將圖片轉成圖表</button></div>
+<div class="block" id="agentBox" hidden><h3>Agent 重建資料</h3><small>已還原物件。可套用 Agent 修改的 layout.json，無須重新辨識。</small><button id="jsonBtn">套用 JSON</button><input type="file" id="jsonFile" accept=".json" hidden></div>
+<details class="block" id="recognition"><summary>文字辨識與色塊</summary><select id="engine" aria-label="辨識語言"></select>
+<div class="row"><button id="read" class="accent">辨識本圖</button><button id="batch" title="依序處理覆蓋投影片 70% 以上且未編輯的圖片">批次辨識</button></div>
+<button id="rects">偵測純色矩形</button><button id="review">套用範例的人工校對結果</button>
+<small id="warning"></small></details>
+<details class="block" id="styles"><summary>統一字型與字級</summary>
+<label>字型<input id="family" list="fonts" maxlength="100"></label>
+<div id="scales"></div><select id="scope" aria-label="套用範圍"><option value="all">所有已重建的圖片</option><option value="one">目前圖片</option></select>
+<div class="row"><button id="fontOnly">只換字型</button><button id="uniform">套用分級</button></div>
+<small>單位為 pt。修改後請套用，或開始新辨識。自訂字級不隨分級變更。</small></details>
+<div class="block" id="details" hidden>
+<h3><span id="which">物件</span><button id="back" class="link">完成校對 ✓</button></h3>
+<button id="changeChart" class="accent" hidden>編輯圖表數據</button><small id="chartNote" hidden></small>
+<div id="textTools">
+<label>文字層級<select id="role"></select></label><label>內容<input id="content" maxlength="3000" autocomplete="off"></label>
+<label>字型<input id="font" list="fonts" maxlength="100"></label><datalist id="fonts"><option>PingFang TC</option><option>Microsoft JhengHei</option><option>Noto Sans CJK TC</option><option>Arial</option><option>Aptos</option></datalist>
+<div class="row"><label>字級 pt<input type="number" id="pt" min="1" max="500" step=".5"></label><label>字距 pt<input type="number" id="spacing" step=".1" min="-30" max="100"></label><label>粗體<input id="bold" type="checkbox"></label></div>
+<button id="fit">依框寬調整字級</button></div>
+<div class="row"><label id="ink">物件顏色<input id="color" type="color"></label><label>底圖填色<input id="bg" type="color"></label><label>外擴 px<input id="pad" type="number" min="-10" max="40"></label></div>
+<small>位置與大小（像素）</small><div class="row"><label>左<input id="x" type="number"></label><label>上<input id="y" type="number"></label><label>寬<input id="w" type="number" min="1"></label><label>高<input id="h" type="number" min="1"></label></div>
+<div class="row"><button id="mask">更新清除範圍</button><button id="del">移除物件</button></div></div>
+<div class="block" id="stack"><h3>物件 <span id="num"></span><button class="link" id="clear">清空本圖</button></h3>
+<div id="layers"></div></div>
+</aside>
+</main>
+<div id="dataPanel" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dataTitle">
+<button data-dismiss="dataPanel" class="close" aria-label="關閉">×</button>
+<h2 id="dataTitle">換入新資料</h2><p>只替換選取的內容，保留字型、位置與圖表樣式。</p>
+<div class="binding">
+<div><h3>1　選擇資料來源</h3><button id="loadData" class="filepick">選擇檔案或拖曳到這裡</button>
+<input id="sourceFile" type="file" accept=".xlsx,.csv,.tsv,.docx,.pdf,.md,.json,.txt,.png,.jpg,.jpeg,.webp,.bmp" hidden>
+<small id="dataName">Excel、CSV、Word、PDF、JSON、Markdown 或圖片</small>
+<select id="sheets" aria-label="選取表格或頁面" hidden></select>
+<label for="paste">或直接貼上文字、Excel 表格或 Agent 回傳的 JSON</label>
+<textarea id="paste" rows="6" placeholder="日期,閱讀時間&#10;週一,25&#10;週二,35" spellcheck="false"></textarea>
+<button id="readPaste">預覽貼上的資料</button>
+<div id="sourcePic" hidden><img id="picPreview" alt="替換圖片"><button id="picText">辨識圖片文字</button></div>
+</div>
+<div><h3>2　確認替換位置</h3>
+<select id="destination" aria-label="要替換的項目"></select>
+<div id="mapping"></div>
+<div id="mapError" role="status"></div>
+</div></div>
+<div class="actions"><button data-dismiss="dataPanel">取消</button><button id="commitData" class="accent" disabled>套用資料</button></div>
+</div></div>
+<div id="output" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="outTitle">
+<button class="close" data-dismiss="output" aria-label="關閉匯出視窗">×</button>
+<h2 id="outTitle">選擇匯出格式</h2>
+<p id="summary"></p><p id="alertLine" hidden></p>
+<button id="save" class="download" disabled><strong>下載可編輯 PPTX</strong><span>在 PowerPoint 修改文字、圖形和已填入數據的圖表。</span></button>
+<button id="package" class="download"><strong>下載 Agent 資料包</strong><span>保留版面、座標、字型、圖表數據與素材，可再開啟或重建。</span></button>
+<div class="formats"><b>給其他 Agent 的模板</b>
+<div class="row"><button id="copyMd">複製 Markdown</button><button id="getJson">下載 JSON</button><button id="getMd">下載 MD</button></div>
+<small>文字模板含目前數據與版面。完整還原圖片時請附上 ZIP。</small></div>
+<small>資料包包含原始簡報、備註和隱藏內容。交給 Agent 前，請確認檔案可分享。</small>
+<div id="done" role="status"></div>
+<div class="actions"><button data-dismiss="output">返回校對</button><button id="copy">複製 Agent 指令</button></div>
+<textarea id="prompt" readonly hidden></textarea>
+</div></div>
+<div id="graph" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="graphTitle">
+<button class="close" data-dismiss="graph" aria-label="取消圖表編輯">×</button>
+<h2 id="graphTitle">重建可編輯圖表</h2>
+<p id="chartIntro">核對原圖與右側預覽。沒有數據時，可先保留原圖交給 Agent。</p>
+<div class="chartGrid">
+<div><h3>框選的原圖</h3><div class="preview"><canvas id="before"></canvas></div></div>
+<div><h3>圖表預覽</h3><div class="preview"><canvas id="after" hidden></canvas><small id="noData">貼上數據後顯示</small></div></div>
+<div><label for="values">從 Excel 貼上，第一列是欄名</label>
+<textarea id="values" rows="5" placeholder="月份, 良率&#10;一月, 93&#10;二月, 96&#10;三月, 98" spellcheck="false"></textarea>
+<small>第一欄填分類，其餘各欄填數值。用 Tab 或逗號分隔。百分比請填 93，單位填 %。</small>
+</div>
+<div><div class="row"><label>圖表類型<select id="kind"><option value="line">折線圖</option><option value="column">直條圖</option></select></label><label>單位<input id="unit" maxlength="12" placeholder="例如 %"></label><label>主色<input id="lineColor" type="color" value="#087c83"></label></div>
+<div class="row"><label>縱軸最小值<input id="lo" type="number" step="any" placeholder="自動"></label><label>最大值<input id="hi" type="number" step="any" placeholder="自動"></label><label>間距<input id="interval" type="number" step="any" placeholder="自動"></label></div>
+<label class="check"><input id="estimate" type="checkbox">數值來自圖片估讀，標記為推估</label>
+<div id="err" role="status"></div></div></div>
+<details id="digitize"><summary>沒有資料？從原圖估讀單條彩色折線</summary>
+<div class="row"><label>最上格數值<input type="number" id="axisHigh" placeholder="例如 100"></label><label>最下格數值<input type="number" id="axisLow" placeholder="例如 0"></label><label>等距點數<input id="pointCount" min="2" max="100" type="number" placeholder="自動"></label><button id="trace">估讀折線</button></div>
+<small id="traceStatus">依水平格線、縱軸與折線估讀。若刻度無法辨識，請填上限與下限。請核對分類與數值。</small></details>
+<p id="replace"></p>
+<div class="actions"><button data-dismiss="graph">取消</button><button id="later">保留圖片交給 Agent</button><button class="accent" id="applyChart">套用圖表</button></div>
+</div></div>
+<div class="overlay" hidden id="manual"><div class="dialog" role="dialog" aria-modal="true" aria-label="三步使用說明"><button data-dismiss="manual" class="close" aria-label="關閉圖解">×</button><img id="manualImg" alt="匯入圖片式簡報，在校對畫面改字或框選圖表，選擇 PPTX 或 Agent 資料包。"></div></div>
+<div id="busy" hidden><div><div class="spinner"></div><strong id="progress"></strong><button id="cancel" hidden>本張完成後停止</button></div></div>
+</body></html>
