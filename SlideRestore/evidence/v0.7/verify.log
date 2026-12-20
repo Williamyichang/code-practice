@@ -1,0 +1,29 @@
+PASS ../../SlideRestore_v07.zip
+PASS NewWeek.pptx
+PASS Two.pptx
+PASS Two_editable.pptx
+PASS Two.zip
+PASS 06-auto.png
+PASS 08-jump.png
+PASS 10-manual.png
+PASS 11-multi.png
+PASS 13-start.png
+PASS 14-noocr.png
+PASS no-ocr.log
+PASS single-page.log
+PASS tests.log
+PASS ui.log
+PASS PPTX integrity
+PASS two image-only slides
+PASS project archive integrity
+PASS source matches input
+PASS ZIP matches UI download
+PASS layout
+PASS template source
+PASS Markdown embeds matching JSON
+PASS 3 review flags
+PASS estimated chart flagged
+PASS PPTX integrity
+PASS 17 text boxes, 4 shapes, 1 chart and 2 background pictures
+PASS offline rebuild matches the UI byte for byte
+PPTX SHA-256 c5b7332dc4d2fc41fb91b257441ea9a8f2811f0fa70c5b9ed58f7ac3630f5eea

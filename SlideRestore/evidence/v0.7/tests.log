@@ -1,0 +1,85 @@
+Python 3.12.16
+v24.24.0
+tesseract 5.5.0
+$ python3 -m unittest discover -s tests -v
+test_asset_mismatch (test_agent.AgentRoundTrip.test_asset_mismatch) ... ok
+test_bad_values (test_agent.AgentRoundTrip.test_bad_values) ... ok
+test_cli (test_agent.AgentRoundTrip.test_cli) ... ok
+test_cutout (test_agent.AgentRoundTrip.test_cutout) ... ok
+test_edit (test_agent.AgentRoundTrip.test_edit) ... ok
+test_no_edits (test_agent.AgentRoundTrip.test_no_edits) ... ok
+test_noneditable (test_agent.AgentRoundTrip.test_noneditable) ... ok
+test_rebuild (test_agent.AgentRoundTrip.test_rebuild) ... ok
+test_auto_has_pptx_templates_review_and_reopens (test_automatic.AutomaticExport.test_auto_has_pptx_templates_review_and_reopens) ... ok
+test_empty_review_still_generates_result (test_automatic.AutomaticExport.test_empty_review_still_generates_result) ... ok
+test_manual_keeps_previous_format (test_automatic.AutomaticExport.test_manual_keeps_previous_format) ... ok
+test_column (test_chart.TestChart.test_column) ... ok
+test_identical (test_chart.TestChart.test_identical) ... ok
+test_invalid (test_chart.TestChart.test_invalid) ... ok
+test_custom_text (test_pptx.TestReconstruction.test_custom_text) ... ok
+test_fonts (test_pptx.TestReconstruction.test_fonts) ... ok
+test_objects (test_pptx.TestReconstruction.test_objects) ... ok
+test_roundtrip (test_pptx.TestReconstruction.test_roundtrip) ... ok
+test_source (test_pptx.TestReconstruction.test_source) ... ok
+test_csv (test_sources.TemplateReuse.test_csv) ... ok
+test_docx (test_sources.TemplateReuse.test_docx) ... ok
+test_json (test_sources.TemplateReuse.test_json) ... ok
+test_markdown (test_sources.TemplateReuse.test_markdown) ... ok
+test_paste (test_sources.TemplateReuse.test_paste) ... ok
+test_reject_axis_overflow (test_sources.TemplateReuse.test_reject_axis_overflow) ... ok
+test_reject_unknown_id (test_sources.TemplateReuse.test_reject_unknown_id) ... ok
+test_reuse (test_sources.TemplateReuse.test_reuse) ... ok
+test_xlsx (test_sources.TemplateReuse.test_xlsx) ... ok
+test_custom_location (test_windows.TestWindowsSupport.test_custom_location) ... ok
+test_engines (test_windows.TestWindowsSupport.test_engines) ... ok
+test_output_in_chinese (test_windows.TestWindowsSupport.test_output_in_chinese) ... ok
+test_per_user_install (test_windows.TestWindowsSupport.test_per_user_install) ... ok
+test_program_files_with_spaces (test_windows.TestWindowsSupport.test_program_files_with_spaces) ... ok
+test_scripts (test_windows.TestWindowsSupport.test_scripts) ... ok
+test_tessdata_dir (test_windows.TestWindowsSupport.test_tessdata_dir) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 1.619s
+
+OK
+$ node --test tests/test_modes.cjs
+✔ Mode choice changes the CTA and can switch back (2.767421ms)
+✔ Numerical metrics with CJK units keep the large metric typography (0.45695ms)
+✔ Grid detector tolerates gaps under a crossing line (256.60559ms)
+✔ Gray grid without a colored series does not become a chart (210.142135ms)
+✔ Axis validation rejects inconsistent scales (14.603992ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 828.839025
+$ node --check automatic.js
+$ node --check bind.js
+$ node --check charts.js
+$ node --check digitize.js
+$ node --check guide.js
+$ node --check typography.js
+$ node --check ui.js
+$ python3 rebuild.py ../../evidence/v0.7/Two.zip ../Rebuilt.pptx --verify
+{
+  "slides": 2,
+  "objects": 22,
+  "same_parts": true,
+  "same_bytes": true,
+  "changed_parts": [],
+  "sha256": "c5b7332dc4d2fc41fb91b257441ea9a8f2811f0fa70c5b9ed58f7ac3630f5eea"
+}
+PASS: source CLI reconstruction matches the direct PPTX
+$ python3 -I ../standalone.py ../../evidence/v0.7/Two.zip ../Offline.pptx --verify
+{
+  "slides": 2,
+  "objects": 22,
+  "same_parts": true,
+  "same_bytes": true,
+  "changed_parts": [],
+  "sha256": "c5b7332dc4d2fc41fb91b257441ea9a8f2811f0fa70c5b9ed58f7ac3630f5eea"
+}
+PASS: packaged CLI reconstruction matches the direct PPTX

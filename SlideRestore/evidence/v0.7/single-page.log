@@ -1,0 +1,122 @@
+Browser Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.2 Chrome/83.0.4103.122 Safari/537.36 [ 1440, 900 ]
+2026-12-20T02:57:11.319Z CLICK #full 
+2026-12-20T02:57:12.516Z FRAME 06-auto [ '', '', '' ]
+2026-12-20T02:57:12.563Z FILE #file inputs/Reading_unreviewed.pptx
+2026-12-20T02:57:12.645Z HTTP 200 /open
+2026-12-20T02:57:12.765Z HTTP 200 /image/0
+2026-12-20T02:57:17.710Z HTTP 200 /ocr/chi_tra+eng/0
+2026-12-20T02:57:19.134Z HTTP 200 /axis/chi_tra+eng
+2026-12-20T02:57:20.020Z HTTP 200 /axis/chi_tra+eng
+2026-12-20T02:57:20.758Z HTTP 200 /axis/chi_tra+eng
+2026-12-20T02:57:21.430Z HTTP 200 /reset
+2026-12-20T02:57:21.608Z HTTP 200 /stage/0
+2026-12-20T02:57:21.694Z HTTP 200 /automatic
+2026-12-20T02:57:22.555Z FRAME 07-raw [ '已產生 ZIP。需要換資料可按「換入新資料」，修改後請重新匯出。', '', '' ]
+2026-12-20T02:57:22.581Z STATE auto false false chi_tra+eng [
+  'rect',
+  'rect',
+  '本週閱讀時間統計',
+  '週一至週五合$',
+  '每日閱讀時間 (分鐘)',
+  '175 分鐘',
+  '平均每天閱讀 35 分鐘',
+  '下週閱讀計畫',
+  '選一本書',
+  '安排時間',
+  '教學範例,所有數據均為虛構',
+  'chart'
+]
+auto: [
+  'finished',
+  [ 'Reading_unreviewed_auto.zip' ],
+  [ { x: 608, y: 206, w: 515, h: 198 } ],
+  [
+    {
+      type: 'line',
+      categories: [Array],
+      series: [Array],
+      unit: '',
+      min: 0,
+      max: 60,
+      step: 20,
+      source: 'estimated'
+    }
+  ],
+  '第 1 頁辨識信心偏低　週一至週五合$\n第 1 頁辨識信心偏低　教學範例,所有數據均為虛構\n第 1 頁折線數值為推估，請核對分類、刻度與單位'
+]
+2026-12-20T02:57:22.875Z CLICK #checkList button 第 1 頁辨識信心偏低　週一至週五合$
+2026-12-20T02:57:23.768Z FRAME 08-jump [ '辨識信心偏低。修改後請重新匯出。', '', '' ]
+review [ '週一至週五合$', 'text' ]
+2026-12-20T02:57:23.807Z CLICK #homeMode 切換模式
+2026-12-20T02:57:24.289Z FILE #file outputs/Auto.zip
+2026-12-20T02:57:24.347Z HTTP 200 /import
+2026-12-20T02:57:24.384Z HTTP 200 /image/0
+2026-12-20T02:57:24.834Z STATE reopen false true chi_tra+eng [
+  'rect',
+  'rect',
+  '本週閱讀時間統計',
+  '週一至週五合$',
+  '每日閱讀時間 (分鐘)',
+  '175 分鐘',
+  '平均每天閱讀 35 分鐘',
+  '下週閱讀計畫',
+  '選一本書',
+  '安排時間',
+  '教學範例,所有數據均為虛構',
+  'chart'
+]
+2026-12-20T02:57:24.857Z CLICK #next 匯出 ↓
+2026-12-20T02:57:25.340Z CLICK #save 下載可編輯 PPTX在 PowerPoint 修改文字、圖形和已填入數據
+2026-12-20T02:57:25.588Z HTTP 200 /reset
+2026-12-20T02:57:25.921Z HTTP 200 /stage/0
+2026-12-20T02:57:25.957Z HTTP 200 /save
+2026-12-20T02:57:26.199Z EXPORT Reopen.pptx 126413 7092dd2ef99b25087ce1d6c188c21b9a93fc11f5266e43b5a48aeb02f831b2bb
+2026-12-20T02:57:26.213Z CLICK #output .close ×
+2026-12-20T02:57:26.691Z CLICK #homeMode 切換模式
+2026-12-20T02:57:27.089Z CLICK #semi 
+2026-12-20T02:57:28.484Z FRAME 09-semi [
+  '已產生 Reading_unreviewed_editable.pptx，共 12 個新物件。請在 PowerPoint 檢查字型與位置。',
+  '',
+  '已產生 Reading_unreviewed_editable.pptx。請至下載資料夾開啟。'
+]
+2026-12-20T02:57:28.521Z FILE #file inputs/Reading_unreviewed.pptx
+2026-12-20T02:57:28.569Z HTTP 200 /open
+2026-12-20T02:57:28.585Z HTTP 200 /image/0
+2026-12-20T02:57:34.738Z HTTP 200 /ocr/chi_tra+eng/0
+2026-12-20T02:57:35.456Z STATE semi false false chi_tra+eng [
+  'rect',
+  'rect',
+  '本週閱讀時間統計',
+  '週一至週五合$',
+  '每日閱讀時間 (分鐘)',
+  '60',
+  '50分',
+  '175 分鐘',
+  '平均每天閱讀 35 分鐘',
+  '0',
+  '週一',
+  '週二',
+  'i=',
+  '343',
+  'WH',
+  '下週閱讀計畫',
+  '選一本書',
+  '安排時間',
+  '教學範例,所有數據均為虛構'
+]
+2026-12-20T02:57:35.910Z FRAME 10-manual [
+  '已處理 1 張圖，辨識 17 行文字、2 個矩形。請核對文字與底圖，趨勢圖請用「框選圖表」。',
+  '',
+  '已產生 Reading_unreviewed_editable.pptx。請至下載資料夾開啟。'
+]
+2026-12-20T02:57:35.932Z CLICK #next 匯出 ↓
+2026-12-20T02:57:36.421Z CLICK #save 下載可編輯 PPTX在 PowerPoint 修改文字、圖形和已填入數據
+2026-12-20T02:57:36.625Z HTTP 200 /reset
+2026-12-20T02:57:36.887Z HTTP 200 /stage/0
+2026-12-20T02:57:36.926Z HTTP 200 /save
+2026-12-20T02:57:37.143Z EXPORT Semiraw.pptx 132984 609417485232f2e52309748416494fbc99f1389e561a706bdae7a5e1e52975ac
+DOWNLOADS [
+  'Reading_unreviewed_auto.zip',
+  'Reading_unreviewed_editable.pptx',
+  'Reading_unreviewed_editable.pptx'
+]

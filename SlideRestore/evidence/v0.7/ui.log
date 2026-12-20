@@ -1,0 +1,105 @@
+Browser Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.2 Chrome/83.0.4103.122 Safari/537.36 [ 1440, 900 ]
+2026-12-20T05:35:10.588Z CLICK #full 
+2026-12-20T05:35:11.203Z FILE #file inputs/Two.pptx
+2026-12-20T05:35:11.309Z HTTP 200 /open
+2026-12-20T05:35:11.327Z HTTP 200 /image/0
+2026-12-20T05:35:14.782Z HTTP 200 /ocr/chi_tra+eng/0
+2026-12-20T05:35:15.278Z HTTP 200 /axis/chi_tra+eng
+2026-12-20T05:35:16.197Z HTTP 200 /axis/chi_tra+eng
+2026-12-20T05:35:16.716Z HTTP 200 /axis/chi_tra+eng
+2026-12-20T05:35:17.404Z HTTP 200 /image/1
+2026-12-20T05:35:19.422Z HTTP 200 /ocr/chi_tra+eng/1
+2026-12-20T05:35:20.004Z HTTP 200 /reset
+2026-12-20T05:35:20.425Z HTTP 200 /stage/0
+2026-12-20T05:35:20.668Z HTTP 200 /stage/1
+2026-12-20T05:35:20.746Z HTTP 200 /automatic
+2026-12-20T05:35:21.657Z FRAME 11-multi [ '已產生 ZIP。需要換資料可按「換入新資料」，修改後請重新匯出。', '', '' ]
+{
+  mode: 'finished',
+  downloads: [ 'Two_auto.zip' ],
+  objects: [
+    [
+      '本週閱讀時間統計',
+      '週一至週五合$',
+      '每日閱讀時間 (分鐘)',
+      '175 分鐘',
+      '平均每天閱讀 35 分鐘',
+      '下週閱讀計畫',
+      '選一本書',
+      '安排時間',
+      '教學範例,所有數據均為虛構'
+    ],
+    [
+      'Weekly reading report',
+      'Time spent reading',
+      'Daily average',
+      '175 minutes',
+      '35 minutes',
+      'Next steps',
+      'Choose a book',
+      'Set atime'
+    ]
+  ],
+  chart: true
+}
+2026-12-20T05:35:21.880Z CLICK #onlyPpt 只下載 PPTX
+2026-12-20T05:35:22.141Z HTTP 200 /reset
+2026-12-20T05:35:22.306Z HTTP 200 /stage/0
+2026-12-20T05:35:22.531Z HTTP 200 /stage/1
+2026-12-20T05:35:22.647Z HTTP 200 /save
+2026-12-20T05:35:22.865Z EXPORT Two.pptx 303176 c5b7332dc4d2fc41fb91b257441ea9a8f2811f0fa70c5b9ed58f7ac3630f5eea
+2026-12-20T05:35:22.877Z CLICK #page1 第 2 頁10 個新物件
+2026-12-20T05:35:23.716Z FRAME 12-multi2 [ '點選物件進行校對，雙擊圖表可修改數據。', '', '已產生 Two_editable.pptx。請至下載資料夾開啟。' ]
+2026-12-20T05:35:23.737Z CLICK #homeMode 切換模式
+2026-12-20T05:35:24.207Z FILE #file outputs/Two.zip
+2026-12-20T05:35:24.308Z HTTP 200 /import
+2026-12-20T05:35:24.322Z HTTP 200 /image/0
+2026-12-20T05:35:24.749Z CLICK #next 匯出 ↓
+2026-12-20T05:35:25.176Z CLICK #save 下載可編輯 PPTX在 PowerPoint 修改文字、圖形和已填入數據
+2026-12-20T05:35:25.336Z HTTP 200 /reset
+2026-12-20T05:35:25.550Z HTTP 200 /stage/0
+2026-12-20T05:35:25.568Z HTTP 200 /image/1
+2026-12-20T05:35:25.840Z HTTP 200 /stage/1
+2026-12-20T05:35:25.898Z HTTP 200 /save
+2026-12-20T05:35:26.203Z EXPORT TwoReopen.pptx 303176 c5b7332dc4d2fc41fb91b257441ea9a8f2811f0fa70c5b9ed58f7ac3630f5eea
+2026-12-20T05:35:26.215Z CLICK #output .close ×
+2026-12-20T05:35:26.617Z CLICK #homeMode 切換模式
+2026-12-20T05:35:27.025Z CLICK #semi 
+2026-12-20T05:35:27.534Z CLICK #demo 先試範例 →
+2026-12-20T05:35:27.788Z HTTP 200 /demo
+2026-12-20T05:35:27.896Z HTTP 200 /image/0
+2026-12-20T05:35:28.074Z HTTP 200 /review
+2026-12-20T05:35:29.100Z CLICK #bind 換入新資料
+2026-12-20T05:35:29.572Z FILE #sourceFile inputs/Week2.xlsx
+2026-12-20T05:35:29.653Z HTTP 200 /data/xlsx
+2026-12-20T05:35:30.035Z CLICK #commitData 套用 1 個變更
+2026-12-20T05:35:30.583Z CLICK #bind 換入新資料
+2026-12-20T05:35:31.138Z FILE #sourceFile inputs/Week2.xlsx
+2026-12-20T05:35:31.517Z HTTP 200 /data/xlsx
+2026-12-20T05:35:32.458Z CLICK #commitData 套用 3 個變更
+2026-12-20T05:35:33.166Z CLICK #next 匯出 ↓
+2026-12-20T05:35:33.785Z CLICK #save 下載可編輯 PPTX在 PowerPoint 修改文字、圖形和已填入數據
+2026-12-20T05:35:34.334Z HTTP 200 /reset
+2026-12-20T05:35:34.584Z HTTP 200 /stage/0
+2026-12-20T05:35:34.713Z HTTP 200 /save
+2026-12-20T05:35:35.075Z EXPORT NewWeek.pptx 118291 7f102066d4d1f5037278ec7eab506205870e638da91aa740889851ee5d226b57
+2026-12-20T05:35:35.121Z CLICK #package 下載 Agent 資料包保留版面、座標、字型、圖表數據與素材，可再開啟或
+2026-12-20T05:35:35.465Z HTTP 200 /reset
+2026-12-20T05:35:36.033Z HTTP 200 /stage/0
+2026-12-20T05:35:36.295Z HTTP 200 /package
+2026-12-20T05:35:36.640Z EXPORT NewWeek.zip 239758 d2d240ec7deb7d61660c4e5816dad0fdb4575adfe7928ad3993e1147fc9470f5
+2026-12-20T05:35:36.650Z CLICK #output .close ×
+2026-12-20T05:35:37.092Z CLICK #homeMode 切換模式
+2026-12-20T05:35:37.560Z HTTP 200 /
+2026-12-20T05:35:37.652Z HTTP 200 /style.css
+2026-12-20T05:35:37.657Z HTTP 200 /studio.css
+2026-12-20T05:35:37.659Z HTTP 200 /typography.js
+2026-12-20T05:35:37.664Z HTTP 200 /ui.js
+2026-12-20T05:35:37.664Z HTTP 200 /charts.js
+2026-12-20T05:35:37.664Z HTTP 200 /guide.js
+2026-12-20T05:35:37.733Z HTTP 200 /bind.js
+2026-12-20T05:35:37.736Z HTTP 200 /digitize.js
+2026-12-20T05:35:37.737Z HTTP 200 /automatic.js
+2026-12-20T05:35:37.932Z HTTP 200 /status
+2026-12-20T05:35:38.658Z FRAME 13-start [ '', '', '' ]
+reset true
