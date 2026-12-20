@@ -3,6 +3,9 @@
 <style>body{font:16px/1.7 system-ui;margin:4vh auto;padding:22px;max-width:840px;color:#1b314d}code{overflow-wrap:anywhere}th,td{border-bottom:1px solid #d7e1eb;padding:12px;text-align:left;vertical-align:top}strong{color:#007565}b{color:#934801}h2{margin:1.3em 0 .3em}</style></head>
 <body><h1>SlideRestore 0.7</h1><p>2026-12-20 · main · 圖片式簡報的半自動與全自動轉換。</p>
 <p><a href="evidence/v0.7/README.md">測試證據</a>包含操作截圖、原始紀錄、輸入與輸出。從 SlideRestore 目錄執行 <code>python3 evidence/v0.7/verify.py</code>，檢查檔案、版面與重建結果。</p>
+<h2>操作教學與驗收</h2>
+<p>2026-12-20 · <a href="tutorial/SlideRestore_Evidence.html">離線教學 HTML</a> · <a href="tutorial/SlideRestore_Demo.mp4">字幕影片 MP4</a>。下載後開啟 HTML 即可離線觀看與取用練習檔。本次更新以 v0.7 重新錄製，程式及安裝包不變。前一版 main 為 <code>d8c760591595d833f1a293f150d5240d26780316</code>。</p>
+<p><strong>PASS</strong> 影片為 110.4 秒、1,104 影格，包含 18 個章節。檢查 8 個快速跳轉、10 張圖、9 個下載檔及 360 至 1280 px 的 5 種瀏覽器寬度。Linux 單頁實測從圖片式週報辨識出 9 個文字框、2 個矩形和 1 張折線圖。修正一處誤讀後重開 ZIP，套用 Excel 的 5 筆數據及 3 個文字欄位。初稿和第二週的簡報均可從各自的模板逐位元組重建。複製指令若被瀏覽器阻擋，可用 Ctrl+C 或 ⌘C。待驗證項目同下表。</p>
 <h2>啟動與操作</h2><p>下載 SlideRestore_v07.zip，解壓縮後在 Windows 執行 Check_Windows.bat 和 Start_Windows.bat。需要 Python 3.9 以上。繁中圖片另裝 Tesseract、chi_tra 與 eng。其他環境可執行 <code>python3 app.py --check</code> 和 <code>python3 app.py</code>。</p>
 <p>半自動為預設，保留原校對與換資料流程。全自動選檔後即下載一份 ZIP，包含 editable.pptx、兩種模板、review.json 以及原稿和素材。核對清單可跳至物件。打開 ZIP 直接進入校對，不會再自動下載。分享前檢查原始內容。</p>
 <h2>修改與測試</h2><p>index.html、studio.css、automatic.js 控制模式與結果頁。ui.js 的 openDoc 與 stageObjects 共用讀取與暫存。guide.js、automatic.js 使用 digitize.js 的格線與軸標辨識。app.py 的 /automatic 透過 agent_package.py 的 package 加入同一次匯出的 PPTX。若無可用文字與圖表，提示手動處理。詳見 docs/feature-map.md。</p>

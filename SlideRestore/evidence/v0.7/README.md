@@ -2,6 +2,10 @@
 
 2026-12-20 · [程式版本 bfef46f](https://github.com/Williamyichang/code-practice/commit/bfef46f0c585b9f46ca8051a691bab223788d035) · [程式 ZIP](../../SlideRestore_v07.zip)
 
+[下載離線教學 HTML](../../tutorial/SlideRestore_Evidence.html) · [下載繁中字幕影片 MP4](../../tutorial/SlideRestore_Demo.mp4)（1 分 50 秒）
+
+請在 GitHub 選擇 Download raw file，下載後以瀏覽器開啟 HTML。影片、圖解、練習檔與實測紀錄均已嵌入。教學使用單頁閱讀週報，示範全自動下載、修正錯字、重開模板及套用 Excel。下方則記錄兩頁測試。
+
 兩頁的虛構閱讀週報原本每頁只有一張圖片。全自動模式產生 17 個文字框、4 個圖形與 1 張原生折線圖。兩張底圖仍保留。重開模板及離線重建後的 PPTX 與介面直接匯出的檔案完全一致。**文字仍須核對**，下面列出實際誤字和漏字。
 
 [原始圖片式簡報](Two.pptx) · [全自動輸出](Two_editable.pptx) · [完整模板 ZIP](Two.zip) · [半自動換入 Excel 後的成品](NewWeek.pptx)
