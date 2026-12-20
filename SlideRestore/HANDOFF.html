@@ -1,13 +1,15 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SlideRestore 0.6 交接</title>
-<style>body{font:16px/1.7 system-ui;margin:4vh auto;padding:22px;max-width:800px;color:#1b314d}code{overflow-wrap:anywhere}th,td{border-bottom:1px solid #d7e1eb;padding:12px;text-align:left}strong{color:#007565}b{color:#934801}</style>
-<h1>SlideRestore 0.6</h1><p>2026-12-20 · codex/sliderestore-v06 · 校對圖片簡報，保留版面更新數據。所有公開範例使用虛構閱讀資料。</p>
-<h2>功能與修正</h2><p>app.py 控制本機讀寫，ui.js 和 bind.js 處理簡易及進階校對。sources.py 讀取表格、段落與文字。digitize.js 以連續格線辨認軸線起點，避免把左側數字當成格線。bindings.py 只替換內容。charts.py 同步原生圖表和試算表。流程詳見 docs/feature-map.md。</p>
-<table><tr><th>檢查</th><th>結果</th></tr><tr><td>單元與重建</td><td><strong>PASS</strong> 32 項通過。原包重建 same_parts、same_bytes 皆 true。</td></tr>
-<tr><td>本機瀏覽器</td><td><strong>PASS</strong> 調整兩週範例的 3 個文字框、1 張圖表。Excel、Word 搭配 CSV、Markdown 及 JSON 四種方式產生的第二週 PPTX 位元組相同。圖片替換後重新載入成功。PDF 文字可預覽。</td></tr>
-<tr><td>校準範例</td><td><strong>PASS</strong> 開啟折線圖的估讀，核對縱軸 0 到 60，五點最大絕對誤差 0.32 分鐘。單圖測試不代表其他圖表表現。</td></tr>
-<tr><td>一般匯入</td><td><b>未完全還原</b> Linux 上以 Tesseract 5.5.0 的 chi_tra+eng 測試。只改 Reading.pptx 的 ZIP 註解，避開範例校對資料，原圖不變。圖表區外的文字（含圖表標題）共 11 個文字框，6 個逐字相符、3 個有差異、2 個漏辨。「175 分鐘」辨識為 17 pt，校對基準為 35 pt。此結果限單頁。</td></tr>
-<tr><td>校對後重用</td><td><strong>PASS</strong> 依校對基準修正文字、大小與圖表，重開 Agent ZIP，匯入 Week2.xlsx 的圖表和文字。兩週各有 11 個文字框、2 個矩形、1 張原生折線圖及 1 張底圖。物件位置、大小與文字格式維持一致。以相同 ZIP 配合第二週 JSON、Markdown 各執行 rebuild.py，兩份結果與介面匯出逐位元組相同。未測外部 AI。</td></tr>
-<tr><td>平台與可用性</td><td><b>NOT RUN</b> Windows 實機、PowerPoint 桌面版與新手三秒測試。大圖、漸層及複雜圖表仍需人工核對。</td></tr></table>
-<h2>下載包驗證</h2><p>自 GitHub 讀回 <code>SlideRestore_v06.zip</code>，與交付包逐位元組相同，包內 40 個檔案逐一符合分支版本。重新執行 <code>python3 -m unittest discover -s tests -v</code> 通過 32 項，JavaScript 語法及啟動自檢通過。SHA-256 為 <code>e9ef1aeea4f73d5b07abe06640f92afb0275295473c083a06a9261cdbd24df1d</code>。</p>
-<h2>重跑與下一步</h2><p>在解壓後的 SlideRestore 目錄執行 <code>python3 app.py --check</code> 和 <code>python3 app.py</code>。Windows 安裝 Python 3.9 以上、Tesseract 及繁中和英文語言包後，執行 Check_Windows.bat 與 Start_Windows.bat。讓新使用者在無提示下選檔，量測是否在三秒內開始。使用真實簡報副本確認文字重疊、字型與圖表資料可編輯。</p>
-<h2>版本</h2><p>基準 <code>b1685cf85c82fe78b6dca6d4d03503d52b9985b7</code>。程式 <code>b0ba5cfbf7b49f00c0af132faa1d4d45d949ec3f</code>。本次驗證基準 <code>a6f7b21432551c711f292f9c08e0edcd5d26811e</code>。本次只更新 HANDOFF.html，無程式或資料庫異動。如需撤回本次紀錄，對本次文件提交執行 <code>git revert</code>。</p></html>
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SlideRestore 0.7 交接紀錄</title>
+<style>body{font:16px/1.7 system-ui;margin:4vh auto;padding:22px;max-width:840px;color:#1b314d}code{overflow-wrap:anywhere}th,td{border-bottom:1px solid #d7e1eb;padding:12px;text-align:left;vertical-align:top}strong{color:#007565}b{color:#934801}h2{margin:1.3em 0 .3em}</style></head>
+<body><h1>SlideRestore 0.7</h1><p>2026-12-20 · codex/sliderestore-v07 · 圖片式簡報的半自動與全自動轉換。</p>
+<h2>啟動與操作</h2><p>下載 SlideRestore_v07.zip，解壓縮後在 Windows 執行 Check_Windows.bat 和 Start_Windows.bat。需要 Python 3.9 以上。繁中圖片另裝 Tesseract、chi_tra 與 eng。其他環境可執行 <code>python3 app.py --check</code> 和 <code>python3 app.py</code>。</p>
+<p>半自動為預設，保留原校對與換資料流程。全自動選檔後即下載一份 ZIP，包含 editable.pptx、兩種模板、review.json 以及原稿和素材。核對清單可跳至物件。打開 ZIP 直接進入校對，不會再自動下載。分享前檢查原始內容。</p>
+<h2>修改與測試</h2><p>index.html、studio.css、automatic.js 控制模式與結果頁。ui.js 的 openDoc 與 stageObjects 共用讀取與暫存。guide.js、automatic.js 使用 digitize.js 的格線與軸標辨識。app.py 的 /automatic 透過 agent_package.py 的 package 加入同一次匯出的 PPTX。若無可用文字與圖表，提示手動處理。詳見 docs/feature-map.md。</p>
+<table><tr><th>範圍</th><th>結果</th></tr>
+<tr><td>程式與打包</td><td><strong>PASS</strong> Python 35 項、Node.js 5 項。重跑 <code>python3 -m unittest discover -s tests -v</code> 和 <code>node --test tests/test_modes.cjs</code>。GitHub 43 個程式與範例檔及下載包均比對一致。</td></tr>
+<tr><td>實際介面</td><td><strong>PASS</strong> Linux、Qt WebEngine 5.15.2、Tesseract 5.5。全自動中英兩頁測試發出一次 ZIP 下載，17 個文字框、4 個矩形及 1 張原生折線圖。擷取瀏覽器下載內容，重開 ZIP 後的 PPTX 與其中成品位元組相同。半自動範例換入第二週 Excel 與 0.6 結果相同。另測無 OCR 時手動校對、跳到低信心物件、模式切換與重新整理。</td></tr>
+<tr><td>字級與圖表</td><td><strong>PASS</strong> typography.js 的 guessRole 已涵蓋中文單位，測試的「175 分鐘」由 17 pt 修正為 35 pt。plotCandidates 容許格線被折線局部遮擋。charts.py 為自動推估數列顯示推估圖例。單張五點範例最大絕對誤差為 0.32 分鐘。</td></tr>
+<tr><td>限制</td><td><b>待校對</b> 只估讀淺底、等距、線性座標且帶標記的單條彩色折線。橫軸辨識不完整時用序號。中文 11 個參考框中 6 個完全相符、3 個有誤差、2 個漏辨。清單不保證列出所有錯漏。<b>NOT RUN</b> Windows 實機、桌面 PowerPoint、初次使用三秒測試及外部 Agent。</td></tr></table>
+<h2>下一步與版本</h2><p>在 Windows 上以一般匯入檔測試兩種模式，在 PowerPoint 編輯文字和圖表數據、儲存後重開核對。用未接觸程式的使用者測量從首頁至選檔所需時間。繼續以未人工校對的圖片檢查低對比字與深色塊上的漏字。</p>
+<p>0.6 基準 <code>ce87cb5a4b914b691b45e6a556efc11ef7281e10</code>。0.7 程式 <code>bfef46f0c585b9f46ca8051a691bab223788d035</code>。無資料庫遷移。若需回溯，先撤回交接紀錄，再以 git revert 回復程式提交。原分支仍可用。</p>
+<p>下載包 SHA-256 <code>ecab65399e05f45b446aec6fc4ca120333032be2730db4dbf95705cdba23a120</code></p></body></html>
