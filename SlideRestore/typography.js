@@ -31,7 +31,7 @@ function inkMetrics(src,o){
 function guessRole(o,item,src){
  const m=inkMetrics(src,o),han=/[\u3400-\u9fff]/.test(o.text),size=m.height/item.px/(han ? .93 : .76);
  if(/^\d{1,2}\s*[\u3400-\u9fff]/.test(o.text)&&size>=13&&size<23)return 'section';
- if(/^\d+([.,]\d+)?\s*[a-zA-Z%°℃Ωμ]+$/.test(o.text)&&size>=24)return 'metric';
+ if(/^\d+([.,]\d+)?\s*(?:[a-zA-Z%°℃Ωμ]+|[\u3400-\u9fff]{1,4})$/.test(o.text)&&size>=24)return 'metric';
  if(size>=23&&m.mid<src.height*.32)return 'title';
  if(size>=21)return 'section';
  if(size<12.7)return 'note';

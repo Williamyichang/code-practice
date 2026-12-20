@@ -1,4 +1,4 @@
-"""SlideRestore 0.6. Offline Agent package reader and command line renderer."""
+"""SlideRestore 0.7. Offline Agent package reader and command line renderer."""
 import argparse, base64, hashlib, json, math, os, re, sys
 from io import BytesIO
 from pathlib import Path

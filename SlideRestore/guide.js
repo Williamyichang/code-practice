@@ -11,7 +11,8 @@ function showModal(id){
  $(id).querySelector('button').focus();if(id==='output')setStep(3)
 }
 function closeModal(id){
- $(id).hidden=true;activeModal='';if(id==='output')setStep(2);
+ $(id).hidden=true;activeModal='';if(id==='output'||id==='finished')setStep(2);
+ if(id==='finished')releaseResult();
  if(id==='graph'){mode='move';view='edit';sync()}
  if(lastFocus?.isConnected)lastFocus.focus()
 }
@@ -35,7 +36,7 @@ $('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')};
 $('drop').ondragleave=()=>$('drop').classList.remove('over');
 function reveal(){
  $('welcome').hidden=true;document.querySelector('main').hidden=false;
- for(let id of ['open','fileName','next'])$(id).hidden=false;
+ for(let id of ['open','fileName','next','homeMode'])$(id).hidden=false;
  setStep(2);$('recognition').open=false;$('styles').open=false;
 }
 function welcomeStatus(){
@@ -56,8 +57,8 @@ function refreshCoach(){
  $('chartHint').hidden=!cur||mode==='chart';
  $('recognition').hidden=!cur;
 }
-async function autoConvert(){
- let tasks=doc.items.filter(i=>i.area>=.7&&!i.objects.length);
+async function autoConvert(full=false){
+ let tasks=doc.items.filter(i=>(full||i.area>=.7)&&!i.objects.length);
  if(!tasks.length){
   if(cur){$('recognition').open=true;tip('這份簡報沒有整頁大圖。請在左側選圖，再按「辨識本圖」或用上方工具框選。')}
   return
@@ -71,13 +72,17 @@ async function autoConvert(){
   try{
    let src=item===cur?raw:await load(item);
    if($('engine').value){
-    try{lines+=await recognize(item,src)}catch(e){errs.push('第 '+item.page+' 頁文字辨識未完成')}
+    try{lines+=await recognize(item,src)}catch(e){item.ocrError=true;errs.push('第 '+item.page+' 頁文字辨識未完成')}
+   }
+   if(full&&!stop){
+    try{await autoCharts(src,item)}catch(e){item.chartWarning=true}
    }
    let found=rectangles(src,item.objects);
    if(found.length){if(!item.objects.length)snapshot(item);item.objects.unshift(...found);boxes+=found.length}
-  }catch(e){errs.push('第 '+item.page+' 頁圖片無法處理')}
+  }catch(e){item.imageError=true;errs.push('第 '+item.page+' 頁圖片無法處理')}
  }
- const first=tasks[0];await show(first,doc.slides[first.page-1]);
+ const first=tasks.find(i=>!i.imageError);if(first)await show(first,doc.slides[first.page-1]);
+ else await show(null,doc.slides[0]);
  let warning=$('engine').value==='eng'?'目前僅辨識英文。':!$('engine').value?'未安裝 OCR，請框選文字。':'';
  $('recognition').open=!!warning||!!errs.length||!lines;
  tip((stop?'已停止。':'')+'已處理 '+done+' 張圖，辨識 '+lines+' 行文字、'+boxes+' 個矩形。'+warning+(errs.length?errs.slice(0,3).join('、')+'。':'')+'請核對文字與底圖，趨勢圖請用「框選圖表」。')

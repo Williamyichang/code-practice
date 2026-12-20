@@ -95,7 +95,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get('Host')==host and self.headers.get('Origin',origin)==origin
     def do_GET(self):
         if not self.auth():return self.send({},code=403)
-        page={'/':'index.html','/bind.js':'bind.js','/digitize.js':'digitize.js','/studio.css':'studio.css','/ui.js':'ui.js','/charts.js':'charts.js','/guide.js':'guide.js','/guide.png':'SlideRestore_Guide.png','/typography.js':'typography.js','/style.css':'style.css'}.get(self.path)
+        page={'/':'index.html','/automatic.js':'automatic.js','/bind.js':'bind.js','/digitize.js':'digitize.js','/studio.css':'studio.css','/ui.js':'ui.js','/charts.js':'charts.js','/guide.js':'guide.js','/guide.png':'SlideRestore_Guide.png','/typography.js':'typography.js','/style.css':'style.css'}.get(self.path)
         if not page:return self.send({},code=404)
         if page.endswith('.png'):return self.send((ROOT/page).read_bytes(),'image/png')
         typ={'html':'text/html','css':'text/css','js':'text/javascript'}[page.split('.')[-1]]
@@ -183,10 +183,14 @@ class Handler(BaseHTTPRequestHandler):
                 with ZipFile(BytesIO(project)) as z:
                     return self.send(z.read('template.'+('md' if args[0]=='md' else 'json')),'text/plain')
             finally:self.clear()
-        if op=='package':
-            name=json.loads(data)['name']
+        if op in ('package','automatic'):
             try:
-                payload=package(source,info,Staged(),history,str(name)[:255])
+                options=json.loads(data)
+                name=str(options['name'])[:255]
+                review=options['issues'] if op=='automatic' else None
+                if op=='automatic' and not isinstance(review,list):
+                    raise ValueError('請重新產生核對清單。')
+                payload=package(source,info,Staged(),history,name,review=review)
                 return self.send(payload,'application/zip')
             finally:self.clear()
         if op=='save':

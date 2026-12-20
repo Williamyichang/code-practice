@@ -15,7 +15,7 @@ if not defined PYEXE call :test "py.exe" -3
 if not defined PYEXE call :test "python.exe"
 if not defined PYEXE call :test "python3.exe"
 if not defined PYEXE goto :missing
-echo SlideRestore 0.6   %MODE%
+echo SlideRestore 0.7   %MODE%
 echo Keep this window open. To quit, press Ctrl+C.
 "%PYEXE%" %PYARGS% -X utf8 "app.py" %MODE%
 set "RESULT=%ERRORLEVEL%"

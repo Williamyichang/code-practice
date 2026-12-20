@@ -73,3 +73,36 @@ body.homepage nav{display:none}
 #work.dual #stage{max-width:none!important}
 #stage{min-width:0}
 @media(max-width:860px){.topedit{row-gap:6px}#work{padding:9px}#inspector{overflow:visible}.tools #modes button{padding:6px}#work.dual{padding-top:32px}#altActions button{font-size:14px}}
+
+/* Home mode chooser and automatic output */
+.routes{border:0;margin:22px 0 12px;padding:0;min-width:0;max-width:472px}
+.routes legend{font-size:15px;font-weight:650;margin-bottom:10px;padding:0;color:#3c506c}
+.routes label{margin:0;flex:1;position:relative;cursor:pointer;text-align:left}
+.routes input{width:17px;height:17px;position:absolute;right:15px;top:16px;margin:0;accent-color:#4c43dc;cursor:pointer}
+.routes label span{display:block;background:white;border-radius:15px;border:1.5px solid #cfd7e6;padding:15px 16px;color:#243351;transition:box-shadow .15s}
+.routes label:hover span{border-color:#8684df}
+.routes input:checked+span{color:#453dc7;border-color:#5145dd;box-shadow:inset 0 0 0 1px #5145dd,0 4px 15px #483cc911;background:#f2f1ff}
+.routes input:focus-visible+span{outline:3px solid #13a694;outline-offset:3px}
+.routes svg{vertical-align:-4px;width:21px;height:21px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.routes strong{font-size:18px}.routes small{display:block;font-size:14px;color:#495a74;margin-top:5px}
+#routeInfo{font-size:15px;color:#465976;min-height:27px}
+#drop{margin:18px 0 13px;max-width:472px;background:#ffffffc9}
+#choose{font-size:16px}
+#finished .eyebrow{margin-bottom:8px}
+#finished h3{margin:17px 0 7px}#finished small{display:block;line-height:1.7}
+#finished #again span{color:#f3f5ff}
+#checkList{max-height:24vh;overflow:auto}
+#checkList button{white-space:normal;display:block;text-align:left;width:100%;margin:0 0 6px;background:#f7f8fc;border:1px solid #e2e7f3;overflow-wrap:anywhere}
+#checkList button:hover{border-color:#5453e5}
+#checkList b{color:#453dc7;margin-right:9px}
+#finished .actions{flex-wrap:wrap}
+#manual .dialog{padding:26px}
+#homeMode{color:var(--brand)}
+@media(max-width:860px){.routes{margin:20px auto 10px}.routes legend{margin-inline:auto}#drop{margin:14px auto}}
+@media(max-width:500px){.routeGrid{column-gap:9px}.routes label span{padding:12px 9px}.routes input{right:10px;top:14px}.routes small{font-size:12px}.routes svg{width:17px;margin-right:5px}.routes strong{font-size:16px}#drop{flex-wrap:wrap;gap:10px}#choose{margin:0}#routeInfo{font-size:13px}.lead h1{font-size:34px}#drop>span{font-size:12px}#finished .dialog{padding:19px}.homeFoot{padding:9px 0}#open{display:none}}
+@media(max-width:360px){.routes svg{display:none}.brand{font-size:17px}#next{padding:8px!important}}
+.routeGrid{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}
+.routes input{appearance:none;-webkit-appearance:none;border:1.5px solid #b5bfd1;border-radius:50%;padding:0;background:#fff}
+.routes input:checked{background:#5145dd;border-color:#5145dd;box-shadow:inset 0 0 0 3px #fff}
+#finished #again{background:var(--brand);color:#fff;border-color:var(--brand)}
+#finished #again:hover{background:#352fc0}

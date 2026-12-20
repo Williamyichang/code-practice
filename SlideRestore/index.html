@@ -1,18 +1,24 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="token" content="__TOKEN__"><title>SlideRestore 0.6 · 簡報還原</title><link rel="stylesheet" href="/style.css"><script defer src="/typography.js"></script><script defer src="/ui.js"></script><script defer src="/charts.js"></script><script defer src="/guide.js"></script><link rel="stylesheet" href="/studio.css"><script defer src="/bind.js"></script><script defer src="/digitize.js"></script></head>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="token" content="__TOKEN__"><link rel="icon" href="data:,"><title>SlideRestore 0.7 · 簡報還原</title><link rel="stylesheet" href="/style.css"><script defer src="/typography.js"></script><script defer src="/ui.js"></script><script defer src="/charts.js"></script><script defer src="/guide.js"></script><link rel="stylesheet" href="/studio.css"><script defer src="/bind.js"></script><script defer src="/digitize.js"></script><script defer src="/automatic.js"></script></head>
 <body class="homepage">
 <header><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4c43dc"/><path d="M8 12h20v14H8z" stroke="white" stroke-width="1.7"/><path d="M11 8h14M14 16h8m-4 0v7" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>SlideRestore</div>
 <span id="fileName" hidden></span><div class="fill"></div>
 <nav aria-label="處理進度"><span class="now"><b>1</b>匯入</span><i></i><span><b>2</b>校對</span><i></i><span><b>3</b>匯出</span></nav>
 <div class="fill"></div><small class="local">本機處理</small>
-<button id="help">使用說明</button><button id="open" hidden>另開檔案</button>
+<button id="help">使用說明</button><button id="homeMode" hidden>切換模式</button><button id="open" hidden>另開檔案</button>
 <input type="file" hidden id="file" accept=".pptx,.zip"><button class="accent" id="next" hidden>匯出 ↓</button></header>
 <div id="welcome"><div class="home">
 <div class="lead"><div class="eyebrow"><span></span> 圖片式簡報轉換工具</div>
 <h1>保留原版面，<br>讓簡報<span>可以編輯。</span></h1>
-<p>匯入圖片式 PPTX，修改文字和圖表。<br>下次換上新資料，就能沿用同一份版面。</p>
+<fieldset class="routes"><legend>選擇轉換模式</legend><div class="routeGrid">
+<label><input type="radio" name="workflow" id="semi" value="semi" checked>
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7m4 0h5M4 12h2m4 0h10M4 18h10m4 0h2"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></svg><strong>半自動</strong><small>先校對，再匯出</small></span></label>
+<label><input type="radio" name="workflow" id="full" value="full">
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg><strong>全自動</strong><small>選檔後直接下載</small></span></label>
+</div></fieldset>
+<p id="routeInfo" aria-live="polite">先確認文字、字級和圖表，再匯出簡報與模板。</p>
 <div id="drop">
-<button class="accent" id="choose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>選擇 PPTX</button>
-<span>或拖曳檔案到這裡</span>
+<button class="accent" id="choose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg><span id="chooseLabel">選擇 PPTX</span></button>
+<span>或拖曳 PPTX 到這裡</span>
 </div>
 <div id="altActions"><button id="demo">先試範例 →</button><button id="resume">開啟模板 ZIP</button></div>
 </div>
@@ -126,6 +132,15 @@
 <p id="replace"></p>
 <div class="actions"><button data-dismiss="graph">取消</button><button id="later">保留圖片交給 Agent</button><button class="accent" id="applyChart">套用圖表</button></div>
 </div></div>
-<div class="overlay" hidden id="manual"><div class="dialog" role="dialog" aria-modal="true" aria-label="三步使用說明"><button data-dismiss="manual" class="close" aria-label="關閉圖解">×</button><img id="manualImg" alt="匯入圖片式簡報，在校對畫面改字或框選圖表，選擇 PPTX 或 Agent 資料包。"></div></div>
+<div class="overlay" hidden id="manual"><div class="dialog" role="dialog" aria-modal="true" aria-label="三步使用說明"><button data-dismiss="manual" class="close" aria-label="關閉圖解">×</button><h2>選擇轉換模式</h2><p>半自動可以先改字、框選圖表或套用 Excel，再按「匯出」。全自動選檔後會直接產生 ZIP，解壓後開啟 editable.pptx。若下載被攔截，可在結果頁重新下載。</p><p>數值推估和低信心文字會列入核對清單。核對後請重新匯出。回首頁可切換模式，開啟模板 ZIP 則直接進入校對。</p><img id="manualImg" alt="匯入圖片式簡報，在校對畫面改字或框選圖表，選擇 PPTX 或 Agent 資料包。"></div></div>
+<div id="finished" class="overlay" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+<button data-dismiss="finished" class="close" aria-label="返回校對">×</button>
+<div class="eyebrow"><span></span> 全自動轉換</div><h2 id="finishTitle"></h2>
+<p id="finishSummary"></p>
+<button id="again" class="accent download"><strong>下載完整 ZIP</strong><span>解壓後開啟 editable.pptx，另附 JSON、Markdown 和核對清單</span></button>
+<small id="zipTip">ZIP 也能直接當模板開啟。分享前請檢查原始簡報、備註及隱藏內容。</small>
+<h3 id="checkTitle"></h3><div id="checkList"></div>
+<div class="actions"><button data-dismiss="finished" id="inspectAuto">返回校對</button><button id="onlyPpt">只下載 PPTX</button><button id="restartAuto">回首頁</button></div>
+</div></div>
 <div id="busy" hidden><div><div class="spinner"></div><strong id="progress"></strong><button id="cancel" hidden>本張完成後停止</button></div></div>
 </body></html>

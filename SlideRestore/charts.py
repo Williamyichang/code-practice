@@ -83,7 +83,7 @@ def chart_xml(d,bg):
     typ='lineChart' if line else 'barChart'
     settings='<c:grouping val="standard"/>' if line else '<c:barDir val="col"/><c:grouping val="clustered"/>'
     more='<c:marker val="1"/><c:smooth val="0"/>' if line else '<c:gapWidth val="150"/>'
-    legend='<c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend>' if len(d['series'])>1 else ''
+    legend='<c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend>' if len(d['series'])>1 or (d.get('source')=='estimated' and d['series'][0]['name']=='推估值') else ''
     return f'''<c:chartSpace xmlns:c="{CH}" xmlns:a="{CART}" xmlns:r="{CR}">
 <c:lang val="zh-TW"/><c:chart><c:autoTitleDeleted val="1"/><c:plotArea><c:layout/>
 <c:{typ}>{settings}<c:varyColors val="0"/>{series}{labels}{more}<c:axId val="101"/><c:axId val="102"/></c:{typ}>

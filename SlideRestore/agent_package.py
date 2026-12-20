@@ -29,7 +29,7 @@ def restore_pixels(data,stored):
             if 'data' in old and not new.get('replacement'):new['data']=old['data']
     return data
 
-def package(src,info,changes,history,source_name):
+def package(src,info,changes,history,source_name,*,review=None):
     layout=dict(format=FORMAT,source_sha256=digest(src),source_name=source_name,
                 slide_size_emu=info['size'],slides=info['slides'],images=[])
     output=BytesIO()
@@ -41,6 +41,11 @@ def package(src,info,changes,history,source_name):
     result=BytesIO()
     with StableZip(result,'w',ZIP_DEFLATED) as z:
         z.writestr('source.pptx',src,compress_type=0)
+        # The same archive can be opened as an Agent ZIP. No second render.
+        if review is not None:
+            z.writestr('editable.pptx',ref,compress_type=0)
+            z.writestr('review.json',encode(dict(source_sha256=layout['source_sha256'],
+                       pages=len(info['slides']),issues=review)))
         def asset(name,string):
             image=png(string)
             key='assets/'+name+'.png'

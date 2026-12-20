@@ -53,7 +53,7 @@ async function show(item,s){
  $('read').disabled=!item||!$('engine').value;
  $('batch').disabled=!$('engine').value||!doc.items.some(i=>i.area>=.70);
  $('zoom').value=1;$('stage').style.width='100%';
- sidebar();$('page'+(item?item.id:'s'+s.page)).classList.add('selected');
+ sidebar();$('page'+(item?item.id:'s'+s.page))?.classList.add('selected');
  $('styles').hidden=!item;
  if(!item){
   $('empty').textContent='這一頁沒有可拆解的普通點陣圖片。匯出時保留原始投影片。';
@@ -66,6 +66,7 @@ async function show(item,s){
 }
 async function openDoc(f,layout=false){
  const pack=f&&/\.zip$/i.test(f.name);
+ if(f&&!layout&&!pack&&!/\.pptx$/i.test(f.name))throw Error('請選擇 PPTX 或已匯出的模板 ZIP。');
  if(f&&(!/\.(pptx|zip|json)$/i.test(f.name)||f.size>(pack?400:layout?50:150)*1024**2))
    throw Error('請選擇 PPTX（150 MB 以內）、Agent ZIP（400 MB 以內）或相符的 JSON（50 MB 以內）。');
  if(dirty&&!confirm('載入檔案會取代目前修改，確定繼續？'))return;
@@ -76,8 +77,17 @@ async function openDoc(f,layout=false){
  initWorkspace();reveal();$('agentBox').hidden=!doc.project;
  for(let i of doc.items){i.objects=i.objects||[];i.undo=[]}
  let first=doc.slides.find(s=>s.ids.length)||doc.slides[0];
- await show(doc.items[first.ids[0]],first);
- if(!doc.project){if(demo){await applyReview();dirty=false}else await autoConvert()}
+ const full=$('full').checked&&!doc.project;
+ try{await show(doc.items[first.ids[0]],first)}
+ catch(error){
+  if(!full||demo)throw error;
+  // Let the batch process subsequent pages even if the first picture cannot decode.
+  await show(null,first)
+ }
+ if(!doc.project){
+  if(demo){await applyReview();dirty=false}else await autoConvert(full);
+  if(full&&!stop)await finishAutomatic();
+ }
  if(doc.project)tip('已載入 '+doc.slides.length+' 頁、'+doc.items.reduce((n,i)=>n+i.objects.length,0)+' 個重建物件。可直接匯出 PPTX。');
 }
 function sizeLabel(){
@@ -346,7 +356,7 @@ $('package').onclick=()=>saveFile(true);
 $('getMd').onclick=()=>saveFile(true,'md');
 $('getJson').onclick=()=>saveFile(true,'json');
 $('copyMd').onclick=()=>saveFile(true,'md',true);
-function saveFile(pack,format='',copy=false){return busy(pack?'建立 Agent 重建包':'建立 PowerPoint',async()=>{
+async function stageObjects(pack){
  let n=0,items=doc.items.filter(i=>i.objects.length);
  await request('reset');
  for(let i of items){
@@ -363,6 +373,10 @@ function saveFile(pack,format='',copy=false){return busy(pack?'建立 Agent 重�
   }
   await request('stage/'+i.id,JSON.stringify({w:src.width,h:src.height,base:c.toDataURL(),original:pack?src.toDataURL():undefined,objects}))
  }
+ return items
+}
+function saveFile(pack,format='',copy=false){return busy(pack?'建立 Agent 重建包':'建立 PowerPoint',async()=>{
+ const items=await stageObjects(pack);
  let file=await request(format?'template/'+format:pack?'package':'save',pack?JSON.stringify({name:filename}):'',true);
  if(copy){
   $('prompt').value=await file.text();
@@ -383,7 +397,7 @@ $('open').onclick=()=>$('file').click();
 $('file').onchange=()=>{let f=$('file').files[0];$('file').value='';if(f)busy('讀取簡報',()=>openDoc(f))};
 $('demo').onclick=()=>busy('載入圖片式範例',()=>openDoc());
 window.ondragover=e=>e.preventDefault();
-window.ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');if(activeModal)return;let f=e.dataTransfer.files[0];if(f&&doc&&!/\.(pptx|zip)$/i.test(f.name)){dataStart();receive(f)}else if(f)busy('讀取簡報',()=>openDoc(f))};
+window.ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');if(activeModal||!$('busy').hidden)return;let f=e.dataTransfer.files[0];if(f&&doc&&!/\.(pptx|zip)$/i.test(f.name)){dataStart();receive(f)}else if(f)busy('讀取簡報',()=>openDoc(f))};
 window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
 window.onkeydown=e=>{
  if(!cur||!$('busy').hidden||e.target.matches('input,select,textarea'))return;
